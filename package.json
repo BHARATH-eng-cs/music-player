@@ -1,0 +1,17 @@
+{
+  "name": "music-player",
+  "version": "1.0.0",
+  "description": "An online multi-device music player with synchronization features",
+  "keywords": ["music", "player", "multi-device", "synchronization", "web"],
+  "scripts": {
+    "start": "live-server --port=5500 --open=music-player.html",
+    "dev": "live-server --port=5500",
+    "music": "live-server --port=5500 --open=music-player.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
+
+
+

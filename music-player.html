@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Music Player - Multi-Device</title>
+    <link rel="stylesheet" href="music-player.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <h1>Music Player</h1>
+            </div>
+            <div class="header-right">
+                <div class="device-info">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span id="device-type">Device</span>
+                </div>
+                <div class="sync-panel">
+                    <div class="sync-row">
+                        <button id="create-room-btn" class="sync-btn">
+                            <i class="fas fa-link"></i> Create room
+                        </button>
+                        <span id="room-info" class="room-info">No room</span>
+                    </div>
+                    <div class="sync-row">
+                        <input type="text" id="room-input" placeholder="Enter room code">
+                        <button id="join-room-btn" class="sync-btn secondary">
+                            Join
+                        </button>
+                    </div>
+                    <div class="sync-status">
+                        <span id="sync-status-dot" class="status-dot offline"></span>
+                        <span id="sync-status-text">Not connected</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Now Playing Section -->
+            <section class="now-playing">
+                <div class="album-art">
+                    <img id="album-art" src="https://via.placeholder.com/300x300/667eea/ffffff?text=Music" alt="Album Art">
+                    <div class="vinyl-effect"></div>
+                </div>
+                <div class="song-info">
+                    <h2 id="song-title">Select a song to play</h2>
+                    <p id="song-artist">Artist Name</p>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls">
+                <div class="progress-container">
+                    <span id="current-time">0:00</span>
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                        <input type="range" id="progress-slider" min="0" max="100" value="0">
+                    </div>
+                    <span id="total-time">0:00</span>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="control-btn" id="shuffle-btn" title="Shuffle">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="control-btn" id="prev-btn" title="Previous">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="control-btn play-pause" id="play-pause-btn" title="Play/Pause">
+                        <i class="fas fa-play" id="play-icon"></i>
+                    </button>
+                    <button class="control-btn" id="next-btn" title="Next">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="control-btn" id="repeat-btn" title="Repeat">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+
+                <div class="volume-container">
+                    <i class="fas fa-volume-up" id="volume-icon"></i>
+                    <input type="range" id="volume-slider" min="0" max="100" value="70">
+                    <span id="volume-value">70%</span>
+                </div>
+            </section>
+
+            <!-- Playlist Section -->
+            <section class="playlist-section">
+                <div class="playlist-header">
+                    <h3><i class="fas fa-list"></i> Playlist</h3>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search songs...">
+                    </div>
+                </div>
+                <div class="playlist" id="playlist">
+                    <!-- Songs will be dynamically added here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Audio Element -->
+        <audio id="audio-player" preload="metadata"></audio>
+    </div>
+
+    <script src="music-player.js"></script>
+</body>
+</html>
+
